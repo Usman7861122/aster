@@ -9,6 +9,11 @@ export const site = {
   instagramHandle: "@asterobgyn",
   bookingUrl: "https://consumer.scheduling.athena.io/?locationId=34568-1",
   portalUrl: "https://34568-1.portal.athenahealth.com/",
+  portals: [
+    { title: "Quest Diagnostics", text: "View your lab results from Quest.", label: "Quest Portal", href: "https://myquest.questdiagnostics.com/web/home" },
+    { title: "Natera", text: "View your Natera test results and reports.", label: "Natera Portal", href: "https://my.natera.com/log_in" },
+    { title: "Lenox Hill Radiology", text: "See your imaging results and appointments.", label: "Lenox Hill Portal", href: "https://www.radnet.com/lenox-hill-radiology/for-patients/patient-portal" },
+  ],
   tourFormUrl: "https://forms.office.com/r/sDpaV4V4xr",
   mapEmbed:
     "https://www.google.com/maps?q=240%20W%2098th%20St%20Suite%201E%2C%20New%20York%2C%20NY%2010025&output=embed",
@@ -61,6 +66,7 @@ export const serviceMenu: { title: string; items: ServiceLink[] }[] = [
       { title: "Obstetrician", slug: "obstetrician", note: "Care through pregnancy" },
       { title: "Labor and Delivery", slug: "labor-and-delivery", note: "Care through birth" },
       { title: "Ultrasound", slug: "ultrasound", note: "Including 3D imaging" },
+      { title: "Fetal Genetic Testing", slug: "fetal-genetic-testing", note: "Screening in pregnancy" },
     ],
   },
   {
@@ -74,6 +80,7 @@ export const serviceMenu: { title: string; items: ServiceLink[] }[] = [
       { title: "LEEP", slug: "leep", note: "In-office cervical care" },
       { title: "STD Testing", slug: "std-testing", note: "Screening and results" },
       { title: "Urodynamics", slug: "urodynamics", note: "Bladder function testing" },
+      { title: "Hormone Replacement Therapy", slug: "hormone-replacement-therapy", note: "Menopause symptom relief" },
     ],
   },
   {

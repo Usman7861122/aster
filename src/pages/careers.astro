@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/react/FadeIn";
+import Icon from "../components/astro/Icon.astro";
+import Watermark from "../components/astro/Watermark.astro";
+import { site } from "../data/site";
+
+const values = [
+  ["A culture of appreciation", "We recognize and celebrate the unique talents and contributions of every team member. Your work will be valued, and your voice will be heard."],
+  ["True teamwork", "We foster a supportive and collaborative environment where everyone works together toward a common goal: outstanding patient care."],
+  ["Focus on solutions", "We encourage innovation and creative problem-solving. Your ideas and insights are always welcome."],
+  ["Commitment to growth", "We invest in your professional development and provide opportunities for advancement."],
+];
+---
+<BaseLayout title="Careers | Aster OB/GYN on the Upper West Side" description="Join Aster OB/GYN. See current openings at our Manhattan women's health practice.">
+  <!-- Title band -->
+  <section class="relative isolate overflow-hidden bg-espresso pt-44 pb-24 text-white md:pt-56 md:pb-28">
+    <span class="absolute inset-0 -z-10 bg-gradient-to-br from-espresso via-espresso to-terracotta-deep/60"></span>
+    <Watermark class="-right-24 -bottom-16 h-[460px] w-[680px] rotate-[8deg] !opacity-[0.1]" />
+    <div class="container-x">
+      <FadeIn client:load className="max-w-2xl">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/70">
+          <a href="/" class="hover:text-gold-soft">Home</a>
+          <span class="mx-2">/</span>
+          <span class="text-white">Careers</span>
+        </nav>
+        <p class="eyebrow mt-8 !text-gold-soft">Join our team</p>
+        <h1 class="mt-5 font-display text-5xl leading-[1.08] md:text-7xl">Careers at Aster</h1>
+        <p class="mt-6 text-lg text-white/85 md:text-xl">Do work that matters, with people who value you.</p>
+      </FadeIn>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section bg-ivory">
+    <Watermark class="-right-24 bottom-0 h-[460px] w-[680px] rotate-[8deg]" />
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <FadeIn client:visible>
+        <p class="eyebrow">Why Aster</p>
+        <h2 class="h2 mt-5">Be a valued member of our family</h2>
+        <p class="mt-6 text-lg text-espresso/80">Are you a passionate healthcare professional looking to make a positive impact in the lives of patients? Do you thrive in a collaborative environment where your contributions are truly valued? If so, Aster OB/GYN may be the perfect place for you.</p>
+        <p class="mt-5 text-espresso/80">We founded Aster OB/GYN with a vision to create a truly exceptional and accessible healthcare experience, one built on the foundations of service, trust, appreciation, respect, teamwork, and solutions. We believe in empowering people through all stages of life, providing compassionate care and fostering long-lasting relationships.</p>
+      </FadeIn>
+      <FadeIn client:visible delay={0.12}>
+        <p class="font-display text-2xl text-terracotta-deep">Here's what makes us different</p>
+        <ol class="mt-6 grid gap-4">
+          {values.map(([t, x], i) => (
+            <li class="group rounded-[1.75rem] border border-terracotta/25 bg-white/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-lift">
+              <span class="block h-px w-10 bg-gold transition-all duration-500 group-hover:w-20"></span>
+              <h3 class="mt-4 font-display text-xl text-terracotta-deep">{t}</h3>
+              <p class="mt-2 text-espresso/75">{x}</p>
+            </li>
+          ))}
+        </ol>
+      </FadeIn>
+    </div>
+  </section>
+
+  <!-- Current openings (ADP widget) -->
+  <section class="section bg-blush" id="openings">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow eyebrow-center">Open positions</p>
+        <h2 class="h2 mt-5">Current openings</h2>
+        <p class="mt-5 text-espresso/75">Find a role that fits you and apply online. The list below is provided by ADP.</p>
+      </div>
+      <div class="mx-auto mt-12 min-h-[18rem] max-w-5xl rounded-[2rem] border border-sand/70 bg-white p-6 shadow-soft md:p-10">
+        <!-- Start of job widgets code. DO NOT DELETE -->
+        <script is:inline src="https://workforcenow.adp.com/mascsr/default/mdf/recwebcomponents/recruitment/main-config/recruitment.js"></script>
+        <recruitment-current-openings cid="86802d39-9237-4cb8-ab79-cc80984a25ee" ccid="9201093079121_3" host="DP" locale="en_US"></recruitment-current-openings>
+        <!-- End of job widgets code -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative isolate overflow-hidden bg-gradient-to-br from-terracotta-deep to-espresso py-24 text-center text-white">
+    <Watermark class="left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 !opacity-[0.1]" />
+    <div class="container-x">
+      <FadeIn client:visible className="mx-auto max-w-2xl">
+        <h2 class="font-display text-4xl leading-tight md:text-5xl">Join us in building a brighter future for everyone</h2>
+        <p class="mt-5 text-lg text-white/80">Questions about working with us? Call our team any day, 9 AM to 8 PM.</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a href={site.phoneHref} class="btn btn-gold btn-glow"><Icon name="phone" size={16} /> {site.phone}</a>
+          <a href="/about-practice/" class="btn btn-light">About the Practice <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </FadeIn>
+    </div>
+  </section>
+</BaseLayout>

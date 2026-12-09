@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/react/FadeIn";
+import Icon from "../components/astro/Icon.astro";
+import Watermark from "../components/astro/Watermark.astro";
+import { doctors, site } from "../data/site";
+
+const privileges = "Admitting & Surgical Privileges: The Mount Sinai Hospital | Mount Sinai West | Lenox Hill Hospital (Northwell Health)";
+const bgs = ["bg-ivory", "bg-blush"];
+---
+<BaseLayout title="Our Providers | Aster OB/GYN on the Upper West Side" description="Meet Dr. Rachel Roesner and Dr. Farris Fahmy, board-certified OB/GYNs at Aster OB/GYN on Manhattan's Upper West Side.">
+  <!-- Title band -->
+  <section class="relative isolate overflow-hidden bg-espresso pt-44 pb-24 text-white md:pt-56 md:pb-28">
+    <span class="absolute inset-0 -z-10 bg-gradient-to-br from-espresso via-espresso to-terracotta-deep/60"></span>
+    <Watermark class="-right-24 -bottom-16 h-[460px] w-[680px] rotate-[8deg] !opacity-[0.1]" />
+    <div class="container-x">
+      <FadeIn client:load className="max-w-2xl">
+        <nav aria-label="Breadcrumb" class="text-sm text-white/70">
+          <a href="/" class="hover:text-gold-soft">Home</a>
+          <span class="mx-2">/</span>
+          <span class="text-white">Providers</span>
+        </nav>
+        <p class="eyebrow mt-8 !text-gold-soft">Meet our experts</p>
+        <h1 class="mt-5 font-display text-5xl leading-[1.08] md:text-7xl">Our providers</h1>
+        <p class="mt-6 text-lg text-white/85 md:text-xl">
+          Two board-certified doctors who take the time to know you, with the support of Manhattan's leading hospitals.
+        </p>
+      </FadeIn>
+    </div>
+  </section>
+
+  {doctors.map((d, i) => (
+    <section class={`section ${bgs[i % 2]}`} id={d.name.split(" ").pop()?.toLowerCase()}>
+      <Watermark class={i % 2 ? "-left-24 top-10 h-[460px] w-[680px] rotate-[-8deg]" : "-right-24 bottom-0 h-[460px] w-[680px] rotate-[8deg]"} />
+      <div class={`container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+        <FadeIn client:visible>
+          <div class="group relative mx-auto max-w-md overflow-hidden rounded-[2rem] border border-sand/70 bg-white p-4 shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-lift">
+            <div class="relative overflow-hidden rounded-3xl">
+              <img src={d.img} alt={`Portrait of ${d.name}`} class="img-square transition-transform duration-700 group-hover:scale-105" style={`object-position:${d.pos}`} loading="lazy" />
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-espresso/55 to-transparent"></span>
+              <span class="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-terracotta-deep backdrop-blur">{d.role}</span>
+            </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn client:visible delay={0.12}>
+          <p class="eyebrow">{d.role}</p>
+          <h2 class="h2 mt-5">{d.name}</h2>
+          <p class="mt-2 font-display text-xl italic text-taupe">{d.creds}</p>
+          <p class="mt-6 text-lg text-espresso/80">{d.bio}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {d.tags.map((t) => (
+              <li class="rounded-full border border-terracotta/30 bg-white/70 px-4 py-1.5 text-sm font-semibold text-terracotta-deep transition-colors hover:bg-white">{t}</li>
+            ))}
+          </ul>
+
+          {d.name.includes("Fahmy") ? (
+            <div class="mt-8 rounded-[1.75rem] border border-terracotta/25 bg-white/80 p-6 transition-all duration-500 hover:shadow-lift md:p-8">
+              <span class="block h-px w-12 bg-gold"></span>
+              <p class="mt-5 text-base leading-relaxed text-espresso/85">
+                Dr. Fahmy pairs the intimacy and unhurried discretion of a private boutique practice with full admitting and surgical privileges at The Mount Sinai Hospital, Mount Sinai West, and Lenox Hill Hospital (Northwell Health), ensuring his patients receive seamless, continuous care at Manhattan's most esteemed medical institutions.
+              </p>
+              <p class="mt-5 font-display text-lg leading-snug text-terracotta-deep">{privileges}</p>
+            </div>
+          ) : (
+            <p class="mt-8 rounded-[1.75rem] border border-terracotta/25 bg-white/80 p-6 text-base text-espresso/85">Board-certified and affiliated with Mount Sinai West.</p>
+          )}
+
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn-primary btn-glow">Book a Visit <Icon name="arrow-right" size={18} /></a>
+            <a href={site.phoneHref} class="btn btn-outline"><Icon name="phone" size={16} /> {site.phone}</a>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  ))}
+
+  <!-- Hospitals -->
+  <section class="relative isolate overflow-hidden bg-espresso py-24 text-center text-white">
+    <Watermark class="left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 !opacity-[0.08]" />
+    <div class="container-x">
+      <FadeIn client:visible className="mx-auto max-w-3xl">
+        <p class="eyebrow eyebrow-center !text-gold-soft">Hospital care</p>
+        <h2 class="mt-5 font-display text-4xl leading-tight md:text-5xl">Boutique care, big-hospital support</h2>
+        <p class="mt-5 text-lg text-white/80">When you need a hospital, your doctor is already there. You keep the same doctor from your first visit to your care in the operating room or the delivery unit.</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a href={site.bookingUrl} target="_blank" rel="noopener" class="btn btn-gold btn-glow">Book Appointment <Icon name="arrow-right" size={18} /></a>
+          <a href="/contact/" class="btn btn-light">Contact Us <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </FadeIn>
+    </div>
+  </section>
+</BaseLayout>
